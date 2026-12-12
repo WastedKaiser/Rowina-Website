@@ -1,0 +1,6 @@
+# Alle Suchmaschinen dürfen die Website lesen.
+User-agent: *
+Allow: /
+
+# Domain vor dem Livegang anpassen, falls nicht www.rowina.at
+Sitemap: https://www.rowina.at/sitemap.xml

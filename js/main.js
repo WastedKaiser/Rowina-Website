@@ -1,6 +1,5 @@
 (function () {
   "use strict";
-  document.documentElement.classList.add("js");
 
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -41,7 +40,6 @@
       : "";
     return `<article class="mgroup${wide ? " mgroup--wide" : ""}">
       <h3 class="mgroup__title">${esc(g.title)}</h3>
-      <svg class="flourish" viewBox="0 0 160 24" aria-hidden="true"><use href="#flourish"/></svg>
       ${g.note ? `<p class="mgroup__note">${esc(g.note)}</p>` : ""}
       ${head}
       <ul class="items${sized ? " items--sizes" : ""}">${g.items.map((it) => itemHTML(it, sized)).join("")}</ul>
@@ -72,6 +70,12 @@
   });
 
   const tabs = $$(".tab", tabsEl);
+  const header = $(".header");
+  const bar = $("#menuBar");
+  // Höhe der Kategorie-Leiste für die fixierte Kopfzeile der Pizza-Tabelle
+  const setBarH = () => document.documentElement.style.setProperty("--bar-h", bar.offsetHeight + "px");
+  setBarH();
+  if ("ResizeObserver" in window) new ResizeObserver(setBarH).observe(bar);
   const panels = $$(".panel", panelsEl);
   let current = 0;
 
@@ -88,8 +92,11 @@
     if (!t) return;
     if (search.value) { search.value = ""; runSearch(""); }
     selectTab(tabs.indexOf(t));
-    const top = $(".menu__tools").getBoundingClientRect().top;
-    if (top < 0 || panelsEl.getBoundingClientRect().top < 0) $("#speisekarte").scrollIntoView({ behavior: "smooth" });
+    // Nach dem Wechsel an den Anfang der Kategorie springen, falls schon weiter unten
+    const offset = header.offsetHeight + bar.offsetHeight;
+    if (panelsEl.getBoundingClientRect().top < offset) {
+      window.scrollTo({ top: window.scrollY + panelsEl.getBoundingClientRect().top - offset - 8, behavior: "smooth" });
+    }
   });
   tabsEl.addEventListener("keydown", (e) => {
     const k = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
@@ -132,11 +139,9 @@
   search.addEventListener("input", () => { clearTimeout(st); st = setTimeout(() => runSearch(search.value), 120); });
 
   /* ---------- Header, Navigation ---------- */
-  const header = $(".header");
   const fab = $(".fab");
   const onScroll = () => {
     const y = window.scrollY;
-    header.classList.toggle("is-scrolled", y > 10);
     fab.classList.toggle("is-visible", y > window.innerHeight * 0.6);
   };
   window.addEventListener("scroll", onScroll, { passive: true });
@@ -145,7 +150,6 @@
   const burger = $("#burger");
   const nav = $("#nav");
   const setNav = (open) => {
-    if (open) nav.style.top = Math.max(0, header.getBoundingClientRect().bottom) + "px";
     nav.classList.toggle("is-open", open);
     burger.setAttribute("aria-expanded", String(open));
     burger.setAttribute("aria-label", open ? "Menü schließen" : "Menü öffnen");
@@ -165,21 +169,6 @@
     }, { rootMargin: "-45% 0px -50% 0px" });
     sections.forEach((s) => spy.observe(s));
 
-    /* ---------- Scroll-Reveal ---------- */
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach((en) => { if (en.isIntersecting) { en.target.classList.add("is-in"); io.unobserve(en.target); } });
-    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
-    // gestaffelte Verzögerung innerhalb eines Elternelements
-    const groups = new Map();
-    $$(".reveal").forEach((el) => {
-      const p = el.parentElement;
-      const n = groups.get(p) || 0;
-      groups.set(p, n + 1);
-      el.style.setProperty("--d", Math.min(n * 0.08, 0.48) + "s");
-      io.observe(el);
-    });
-  } else {
-    $$(".reveal").forEach((el) => el.classList.add("is-in"));
   }
 
   /* ---------- Google Maps erst nach Zustimmung laden ---------- */
