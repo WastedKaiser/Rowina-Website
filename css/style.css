@@ -377,10 +377,10 @@ button { font: inherit; color: inherit; }
   .brand__logo { width: 88px; }
   .brand__name { font-size: 25px; }
   .nav {
-    position: static; flex-direction: row; align-items: center; gap: 28px; padding: 0; background: none; border: 0; box-shadow: none;
+    position: static; flex-direction: row; align-items: center; gap: 24px; padding: 0; background: none; border: 0; box-shadow: none;
     visibility: visible; opacity: 1; transform: none; margin-left: auto;
   }
-  .nav a:not(.btn) { padding: 6px 0; border: 0; font-size: 17px; position: relative; }
+  .nav a:not(.btn) { padding: 6px 0; border: 0; font-size: 17px; position: relative; white-space: nowrap; }
   .nav a:not(.btn)::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1.5px; background: var(--accent); transform: scaleX(0); transform-origin: left; transition: transform .25s var(--ease); }
   .nav a:not(.btn):hover::after, .nav a.is-active::after { transform: scaleX(1); }
   .nav__cta { margin: 0; min-height: 44px; padding: 8px 18px; font-size: 16px; }
@@ -393,3 +393,29 @@ button { font: inherit; color: inherit; }
 
 /* Seiten ohne Anruf-Button brauchen unten keinen Extra-Abstand */
 body:not(:has(.fab)) .footer { padding: 24px 0 32px; }
+
+/* ---------- Lieferservice ---------- */
+.delivery { background: var(--band); color: var(--band-text); padding: 32px 0; border-bottom: 3px double var(--gold); }
+.delivery__inner { display: grid; gap: 24px; }
+.delivery__title { display: flex; align-items: center; gap: 12px; font-family: var(--f-display); color: var(--gold-soft); font-size: clamp(24px, 3.4vw, 34px); margin-bottom: 10px; }
+.delivery__title .ico { width: 1.15em; height: 1.15em; }
+.delivery__text p { color: rgba(243,234,216,.88); margin-bottom: 18px; }
+.delivery__ctas { display: grid; gap: 10px; }
+.delivery__ctas .btn { white-space: normal; text-align: center; }
+.btn--line { border-color: rgba(216,200,145,.6); color: var(--band-text); background: transparent; }
+.btn--line:hover { border-color: var(--gold-soft); background: rgba(255,255,255,.06); }
+.delivery__facts { margin: 0; display: grid; gap: 0; border: 1px solid rgba(216,200,145,.35); }
+.delivery__facts div { display: grid; gap: 2px; padding: 12px 16px; border-top: 1px solid rgba(216,200,145,.22); }
+.delivery__facts div:first-child { border-top: 0; }
+.delivery__facts dt { font-family: var(--f-label); font-weight: 600; letter-spacing: .1em; text-transform: uppercase; font-size: 14px; color: var(--gold-soft); }
+.delivery__facts dd { margin: 0; }
+.delivery .ph { background: rgba(242,194,48,.9); color: #2a1a14; }
+.quick a { color: inherit; }
+.quick a:hover { color: var(--heading); }
+@media (min-width: 640px) {
+  .delivery__ctas { grid-template-columns: auto auto; justify-content: start; }
+}
+@media (min-width: 960px) {
+  .delivery { padding: 44px 0; }
+  .delivery__inner { grid-template-columns: 1.1fr 1fr; gap: 48px; align-items: center; }
+}
