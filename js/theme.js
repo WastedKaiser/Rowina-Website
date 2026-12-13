@@ -15,7 +15,7 @@
   toggle.addEventListener("click", () => {
     const next = isDark() ? "light" : "dark";
     root.dataset.theme = next;
-    try { localStorage.setItem("rowina-theme", next); } catch (e) { /* z. B. privater Modus */ }
+    try { localStorage.setItem("rafaello-theme", next); } catch (e) { /* z. B. privater Modus */ }
     syncToggle();
   });
   if (media.addEventListener) media.addEventListener("change", syncToggle);

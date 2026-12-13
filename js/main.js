@@ -7,7 +7,7 @@
   const NA = '<span class="item__price item__price--na">Preis im Lokal</span>';
 
   /* ---------- Speisekarte rendern ---------- */
-  const MENU = window.ROWINA_MENU || [];
+  const MENU = window.RAFAELLO_MENU || [];
   const tabsEl = $("#menuTabs");
   const panelsEl = $("#menuPanels");
 
@@ -174,10 +174,10 @@
   /* ---------- Google Maps erst nach Zustimmung laden ---------- */
   $("#mapLoad").addEventListener("click", () => {
     const f = document.createElement("iframe");
-    f.title = "Standort von Rowina Pizzeria & Ristorante auf Google Maps";
+    f.title = "Standort von Rafaello Pizzeria & Ristorante auf Google Maps";
     f.loading = "lazy";
     f.referrerPolicy = "no-referrer-when-downgrade";
-    f.src = "https://maps.google.com/maps?q=Rowina%20Pizzeria%20%26%20Ristorante%2C%20Karl%20Gerber%20Str.%201%2F5%2C%202201%20Gerasdorf%20bei%20Wien&z=16&hl=de&output=embed";
+    f.src = "https://maps.google.com/maps?q=Karl%20Gerber%20Stra%C3%9Fe%201%2F5%2C%202201%20Gerasdorf%20bei%20Wien&z=16&hl=de&output=embed";
     $("#map").appendChild(f);
     $("#mapConsent").remove();
   });

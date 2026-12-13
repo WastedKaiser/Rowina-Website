@@ -1,10 +1,10 @@
 /*
- * Speisekarte Rowina Pizzeria & Ristorante
+ * Speisekarte Rafaello Pizzeria & Ristorante
  * Quelle: gedruckte Speisekarte (Facebook-Beitrag vom 7. November 2026).
  * Namen, Beschreibungen und Preise originalgetreu übernommen.
  * price: null = auf dem Foto der Karte nicht lesbar -> bitte vor Livegang ergänzen.
  */
-window.ROWINA_MENU = [
+window.RAFAELLO_MENU = [
   {
     id: "pizza",
     tab: "Pizza",

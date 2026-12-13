@@ -2,5 +2,5 @@
 User-agent: *
 Allow: /
 
-# Domain vor dem Livegang anpassen, falls nicht www.rowina.at
-Sitemap: https://www.rowina.at/sitemap.xml
+# Adresse anpassen, sobald eine eigene Domain genutzt wird
+Sitemap: https://wastedkaiser.github.io/Rowina-Website/sitemap.xml
